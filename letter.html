@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="gingham"></div>
+<div class="sky" id="sky"></div>
+<div class="sky" id="notesField"></div>
+
+<div class="page">
+  <h1 class="letter-title aos">A Letter,<br>Just for You</h1>
+
+  <div class="glass-card">
+    <div class="glass-eyebrow aos">TO MY LOVE IMAN💗</div>
+
+    <p class="typed">Happy Birthday Princess Iman,</p>
+    <p class="typed">Happy birthday to Nurin Iman Afiqah. My girlfriend, my best friend, my princess, and my everyday peace. 
+      I just really want to tell you how truly good and kind you are, and exactly how much you mean to me. I appreciate how wonderfully you have treated me since day one, and it's something I hold so close to my heart.</p>
+    <p class="typed">Now you are officially 20 years old! You are growing into such an amazing person, and I’m so incredibly happy that you are still staying by my side and making my days brighter. I know you’ve been through a lot in your life, but you have to stay strong. Whatever challenges come your way, you have the strength to face them. 
+      And whenever it feels like too much to handle on your own, just keep making dua to Allah to help you and guide you through.</p>
+    <p class="typed">Looking back, I still cherish every single laugh we've shared and every memory we've made over the past year. It really hits me deeply how blessed I am. 
+      I’m just so grateful to have you right next to me, not just as my girlfriend, but as the person who inspires me to be better every single day. OKAY NEXT HIHI!!</p>
+    <div class="letter-sign typed">— always yours</div>
+  </div>
+
+  <div style="margin-top:2.6rem;">
+    <a class="btn" href="memories.html">See Our Memories</a>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  buildSky('sky', 40, 6);
+  enableBackgroundMusic('photos/psily.mp3', 0.4);
+  animateText('.letter-title');
+  typewriterText('.typed', 25, 500);
+  enablePageTransitions();
+  buildNotes('notesField', 14);
+</script>
+
+</body>
+</html>

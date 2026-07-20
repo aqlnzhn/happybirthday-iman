@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Song, Just for You</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---------- Gingham picnic-blanket backdrop ---------- */
+  .gingham {
+    position: fixed;
+    inset: -10%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,159,128,0.16) 0 28px, transparent 28px 56px),
+      repeating-linear-gradient(90deg, rgba(255,159,128,0.16) 0 28px, transparent 28px 56px);
+    animation: ginghamPan 18s linear infinite;
+  }
+  @keyframes ginghamPan {
+    0%   { background-position: 0 0, 0 0; }
+    100% { background-position: 112px 0, 0 112px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gingham { animation: none; }
+  }
+
+  /* ---------- Floating notes ---------- */
+  .note {
+    position: absolute;
+    bottom: -5%;
+    color: var(--peach-deep);
+    opacity: 0.45;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.5; }
+    50%  { transform: translateY(-55vh) translateX(18px) rotate(12deg); }
+    100% { transform: translateY(-115vh) translateX(-14px) rotate(-8deg); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .note { animation: none; display: none; }
+  }
+
+  .song-title {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(2.6rem, 8vw, 4.2rem);
+    color: var(--peach-deep);
+    line-height: 1.05;
+    margin-bottom: 0.6rem;
+  }
+  .song-caption { font-size: 0.9rem; opacity: 0.75; margin-bottom: 2.6rem; }
+
+  /* ---------- Vinyl + torn card ---------- */
+  .record-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 480px;
+    width: 100%;
+  }
+
+  .vinyl {
+    position: absolute;
+    right: -6%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(160px, 40vw, 220px);
+    height: clamp(160px, 40vw, 220px);
+    border-radius: 50%;
+    background:
+      repeating-radial-gradient(circle at center, #2a2a2a 0 3px, #1a1a1a 3px 6px);
+    box-shadow: 0 20px 40px -18px rgba(75,75,75,0.5);
+    animation: spinRecord 6s linear infinite;
+    z-index: 1;
+  }
+  .vinyl::after {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 34%; height: 34%;
+    background: radial-gradient(circle, var(--peach) 0%, var(--peach-deep) 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .vinyl::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 8%; height: 8%;
+    background: var(--bg);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+  }
+  @keyframes spinRecord { to { transform: translateY(-50%) rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .vinyl { animation: none; } }
+
+  .torn-card {
+    position: relative;
+    z-index: 2;
+    background: var(--bg-soft);
+    width: 100%;
+    max-width: 560px;
+    padding: 1.3rem 1.3rem 1.6rem;
+    margin-left: -8%;
+    transform: rotate(-3deg);
+    box-shadow: 0 24px 50px -20px rgba(75,75,75,0.35);
+    clip-path: polygon(2% 4%, 30% 0%, 60% 3%, 100% 0%, 98% 96%, 68% 100%, 35% 97%, 0% 100%);
+  }
+
+  .corner-clip {
+    position: absolute;
+    top: -14px;
+    left: 20px;
+    font-size: 1.6rem;
+    transform: rotate(-20deg);
+  }
+
+  .video-embed {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #111;
+  }
+  .video-embed video { width: 100%; display: block; }
+
+  @media (max-width: 640px) {
+    .vinyl { right: -2%; opacity: 0.9; }
+    .torn-card { margin-left: 0; transform: rotate(-2deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="gingham"></div>
+<div class="sky" id="sky"></div>
+<div class="sky" id="notesField"></div>
+
+<div class="page">
+  <div class="song-title aos">The Memories<br>We Made Together</div>
+  <p class="song-caption aos">Every clip tells a story, every moment reminds me how lucky I am to have you Sayang.</p>
+
+  <div class="record-wrap">
+    <div class="vinyl"></div>
+    <div class="torn-card aos">
+      <div class="video-embed">
+        <video controls poster="photos/imanss.jpg">
+          <source src="photos/iman.MOV" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:3.2rem;">
+    <a class="btn" href="birthday.html">Another wishes hihi</a>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  buildSky('sky', 40, 6);
+  enableBackgroundMusic('photos/psily.mp3', 0.4);
+  buildNotes('notesField', 14);
+  animateText('.song-title, .song-caption, .torn-card');
+  enablePageTransitions();s
+</script>
+
+</body>
+</html>
+
+<!--
+  TO ADD YOUR OWN VIDEO:
+  1. Put your video file next to this html file and name it "video.mp4"
+     (or change the <source src="..."> path to match your filename).
+  2. Optional: add a "video-poster.jpg" image next to this file to use
+     as the thumbnail shown before playing (or remove the poster
+     attribute to let the browser show the first frame instead).
+-->

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counting Down to You</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .countdown-row {
+    display: flex;
+    gap: clamp(0.8rem, 3vw, 2rem);
+    margin: 2rem 0 2.4rem;
+  }
+  .count-box {
+    background: var(--bg-soft);
+    border: 1px solid rgba(255,159,128,0.25);
+    border-radius: 18px;
+    padding: clamp(0.8rem, 2.5vw, 1.4rem) clamp(0.8rem, 2.6vw, 1.6rem);
+    min-width: 68px;
+  }
+  .count-num {
+    font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+    font-weight: 600;
+    color: var(--peach);
+  }
+  .count-label {
+    margin-top: 0.3rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+  .hero-sub { opacity: 0.75; max-width: 32ch; margin-bottom: 3rem; font-size: 0.95rem; }
+  .hero-date { color: var(--peach); font-weight: 700; }
+
+  .divider {
+    width: 60px; height: 1px;
+    background: rgba(255,214,186,0.35);
+    margin-bottom: 2.4rem;
+  }
+
+  .gift-stage { display: flex; flex-direction: column; align-items: center; }
+
+  .mini-count {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(4rem, 14vw, 7rem);
+    color: var(--peach);
+    display: none;
+  }
+
+  .gift-box {
+    display: none;
+    cursor: pointer;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+  .gift-hint { margin-top: 1rem; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.55; display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gift-box { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="gingham"></div>
+<div class="sky" id="sky"></div>
+<div class="sky" id="notesField"></div>
+
+<div class="page">
+  <div class="eyebrow aos">A love countdown</div>
+  <h1 class="aos" style="font-size:clamp(1.8rem,5vw,3rem); font-style:italic; font-weight:500; margin-bottom:1.2rem;">
+    Every hour is one hour closer
+  </h1>
+
+  <div class="countdown-row" id="countdown">
+    <div class="count-box"><div class="count-num" id="days">00</div><div class="count-label">Days</div></div>
+    <div class="count-box"><div class="count-num" id="hours">00</div><div class="count-label">Hours</div></div>
+    <div class="count-box"><div class="count-num" id="minutes">00</div><div class="count-label">Minutes</div></div>
+    <div class="count-box"><div class="count-num" id="seconds">00</div><div class="count-label">Seconds</div></div>
+  </div>
+
+  <p class="hero-sub aos">until <span class="hero-date">July 26, 2026</span> — the day this distance finally ends.</p>
+
+  <div class="divider"></div>
+
+  <div class="gift-stage">
+    <button class="btn" id="startBtn">Open Your Gift</button>
+    <div class="mini-count" id="miniCount">3</div>
+
+    <div class="gift-box" id="giftBox" role="button" tabindex="0" aria-label="Open the gift">
+      <svg width="120" height="110" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="42" width="100" height="60" rx="6" fill="#FF9F80"/>
+        <rect x="10" y="42" width="100" height="18" fill="#F17F5C"/>
+        <rect x="52" y="42" width="16" height="60" fill="#FFD6BA"/>
+        <path d="M60 42 C40 20, 20 20, 30 8 C40 -2, 55 20, 60 42 Z" fill="#FFD6BA"/>
+        <path d="M60 42 C80 20, 100 20, 90 8 C80 -2, 65 20, 60 42 Z" fill="#FFD6BA"/>
+      </svg>
+    </div>
+    <div class="gift-hint" id="giftHint">tap the gift to open it</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  buildSky('sky', 40, 6);
+  enableBackgroundMusic('photos/psily.mp3', 0.4); 
+  animateText('.eyebrow, h1, .hero-sub');
+  enablePageTransitions();
+  
+
+  // ---- Date countdown ----
+  var target = new Date("2026-07-26T00:00:00");
+  function updateCountdown() {
+    var diff = target - new Date();
+    if (diff <= 0) {
+      document.getElementById('countdown').innerHTML =
+        '<div class="count-box"><div class="count-num">💛</div><div class="count-label">Together</div></div>';
+      return;
+    }
+    var d = Math.floor(diff / 864e5);
+    var h = Math.floor((diff / 36e5) % 24);
+    var m = Math.floor((diff / 6e4) % 60);
+    var s = Math.floor((diff / 1e3) % 60);
+    document.getElementById('days').textContent = String(d).padStart(2, '0');
+    document.getElementById('hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ---- 3, 2, 1 → gift box reveal ----
+  var startBtn = document.getElementById('startBtn');
+  var miniCount = document.getElementById('miniCount');
+  var giftBox = document.getElementById('giftBox');
+  var giftHint = document.getElementById('giftHint');
+
+  startBtn.addEventListener('click', function () {
+    startBtn.style.display = 'none';
+    miniCount.style.display = 'block';
+    var n = 3;
+    miniCount.textContent = n;
+    var iv = setInterval(function () {
+      n -= 1;
+      if (n > 0) {
+        miniCount.textContent = n;
+      } else {
+        clearInterval(iv);
+        miniCount.style.display = 'none';
+        giftBox.style.display = 'block';
+        giftHint.style.display = 'block';
+      }
+    }, 800);
+  });
+
+  function openGift() {
+    triggerBurst(giftBox, function () {
+      window.location.href = 'special.html';
+    });
+  }
+  giftBox.addEventListener('click', openGift);
+  giftBox.addEventListener('keypress', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') openGift();
+  });
+</script>
+
+</body>
+</html>

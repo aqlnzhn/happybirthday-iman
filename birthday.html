@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Wishes</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---------- Gingham picnic-blanket backdrop (same as video.html) ---------- */
+  /* .gingham {
+    position: fixed;
+    inset: -10%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,159,128,0.16) 0 28px, transparent 28px 56px),
+      repeating-linear-gradient(90deg, rgba(255,159,128,0.16) 0 28px, transparent 28px 56px);
+    animation: ginghamPan 18s linear infinite;
+  }
+  @keyframes ginghamPan {
+    0%   { background-position: 0 0, 0 0; }
+    100% { background-position: 112px 0, 0 112px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gingham { animation: none; }
+  }
+
+  /* ---------- Floating notes (same as video.html) ---------- */
+  .note {
+    position: absolute;
+    bottom: -5%;
+    color: var(--peach-deep);
+    opacity: 0.45;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.5; }
+    50%  { transform: translateY(-55vh) translateX(18px) rotate(12deg); }
+    100% { transform: translateY(-115vh) translateX(-14px) rotate(-8deg); opacity: 0; } 
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .note { animation: none; display: none; }
+  }
+
+  .bday-title {
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    font-style: italic;
+    font-weight: 500;
+    margin-bottom: 2.2rem;
+  }
+  .bday-hello {
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    color: var(--peach-deep);
+    margin-bottom: 1.2rem;
+  }
+  .bday-heart {
+    text-align: center;
+    font-size: 1.4rem;
+    margin: 1.2rem 0 0.4rem;
+    color: var(--peach-deep);
+  }
+</style>
+</head>
+<body>
+
+<div class="gingham"></div>
+<div class="sky" id="sky"></div>
+<div class="sky" id="notesField"></div>
+
+<div class="page">
+  <h1 class="bday-title aos">Birthday Wishes</h1>
+
+  <div class="glass-card">
+    <div class="bday-hello typed">Happy Birthday, my love 🧡</div>
+    <p class="typed">As you start this new year and officially enter your 20s, I hope this next chapter brings you happiness, exciting new adventures, and the success you've been working so hard for. Turning 20 is the perfect time for you to chase your dreams.
+       I can't wait to watch you reach every single goal you set for yourself and see the amazing things you will achieve in this new phase of life.</p>
+    <p class="typed">Next, I'm so sorry that lately we've been fighting with each other just because of small things, and mostly because of me. To be honest, I really love you so much and I don't want any other guy to take you away from me. 
+      I know I'm always the one causing trouble in this relationship, but I hope you still think of me every day, every minute, and every second. I am trying my hardest to be a better person for you, so please don't keep sulking. Whenever you disappear, I will always look for you and find a solution to fix things between us because you're the only one I want to marry.
+       I always think about how our wedding will be, how big of a family we can make, how big our house will be, and how many vacations we will go on together. I truly wish that I can make you my wife and my makmum one day. I hope we can get married and live happily and peacefully together.</p>
+    <p class="typed">Thank you for being such an incredible partner and for bringing so much warmth, love, and light into my life. I hope today is filled with everything that makes you smile, your favorite treats, and the peace of mind you deserve.
+       Happy 20th Birthday, my beautiful Iman Afiqah, here’s to you, and to many more years of celebrating life together, hihi iloveyousososomuchandmoremanja. If I could take every single star in the night sky and use them to write out how much you mean to me, it still wouldn’t be enough hihi🧡</p>
+    <div class="bday-heart typed">♡</div>
+    <div class="bday-heart typed">♡</div>
+  </div>
+
+  <div style="margin-top:2.6rem;">
+    <a class="btn" href="final.html">Continue</a>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  buildSky('sky', 40, 6);
+  enableBackgroundMusic('photos/psily.mp3', 0.4);
+  buildNotes('notesField', 14);
+  animateText('.bday-title');
+  typewriterText('.typed', 25, 500);
+  enablePageTransitions();
+</script>
+
+</body>
+</html>

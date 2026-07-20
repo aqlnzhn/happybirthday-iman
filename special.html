@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Special Day</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .hero-title {
+    font-size: clamp(2.4rem, 7vw, 4.4rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .hero-caption {
+    font-size: 0.95rem;
+    opacity: 0.7;
+    margin-bottom: 2.6rem;
+  }
+
+  .corner-photo .polaroid { width: 130px; }
+  .corner-photo.tl { top: 6vh;  left: 4vw;  --base-rot: -9deg; }
+  .corner-photo.ml { top: 42vh; left: 6vw;  --base-rot: 6deg; }
+  .corner-photo.bl { top: 74vh; left: 3vw;  --base-rot: -4deg; }
+  .corner-photo.tr { top: 10vh; right: 4vw; --base-rot: 8deg; }
+  .corner-photo.br { top: 70vh; right: 5vw; --base-rot: -7deg; }
+
+  @media (max-width: 780px) {
+    .corner-photo { display: none; } /* keep mobile view clean */
+  }
+</style>
+</head>
+<body>
+
+<div class="gingham"></div>
+<div class="sky" id="sky"></div>
+<div class="sky" id="notesField"></div>
+
+<!-- decorative corner polaroids, matching the reference layout -->
+<div class="corner-photo tl">
+  <div class="polaroid">
+    <div class="polaroid-photo">
+      <img src="photos/iman (16).jpg" alt="Photo 1">
+    </div>
+  </div>
+</div>
+<div class="corner-photo ml"><div class="polaroid"><div class="polaroid-photo">☀</div></div></div>
+<div class="corner-photo ml">
+  <div class="polaroid">
+    <div class="polaroid-photo">
+      <img src="photos/iman (10).jpg" alt="Photo 2">
+    </div>
+  </div>
+</div>
+<div class="corner-photo bl">
+  <div class="polaroid">
+    <div class="polaroid-photo">✧
+      <img src="photos/iman (21).jpg" alt="Photo 3">
+    </div>
+  </div>
+</div>
+<div class="corner-photo tr">
+  <div class="polaroid">
+    <div class="polaroid-photo">
+      <img src="photos/iman (19).jpg" alt="Photo 4">
+    </div>
+  </div>
+</div>
+<div class="corner-photo br">
+  <div class="polaroid">
+    <div class="polaroid-photo">
+      <img src="photos/iman (1).jpg" alt="Photo 5">
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="eyebrow aos">A love letter for you</div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1 class="hero-title aos">
+        Happy<br>Special Day
+      </h1>
+
+      <p class="hero-caption aos">
+        Every moment on this page was made with love, <br>just to celebrate your special day my love.
+      </p>
+    </div>
+
+    <div class="hero-image aos">
+      <img src="photos/imans.png" alt="Iman's Photo">
+    </div>
+  </div>  
+
+  <a class="btn" href="letter.html">Read My Letter</a>
+</div>
+
+<script src="script.js"></script>
+<script>
+  buildSky('sky', 40, 6);
+  enableBackgroundMusic('photos/psily.mp3', 0.4);
+  animateText('.eyebrow, .hero-title, .hero-caption, .hero-image');
+  enablePageTransitions();
+  buildNotes('notesField', 14);
+</script>
+
+</body>
+</html>
+
+<!--
+  PHOTOS ON THIS PAGE:
+  - Top-left corner:  photo/iman (23).jpg   (already set)
+  - Top-right corner: photo/your-right-photo.jpg — replace this path
+    with your actual second photo's filename.
+  - Middle-left, bottom-left, bottom-right corners still use emoji
+    placeholders (☀ ✧ ♡) — swap any of them the same way:
+    <div class="polaroid-photo"><img src="photo/yourfile.jpg" alt="..."></div>
+  - hero-image (imans.png) is the larger photo shown next to the title text.
+-->

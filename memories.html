@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Memories</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .mem-title {
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-style: italic;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .mem-caption { opacity: 0.7; font-size: 0.9rem; margin-bottom: 3rem; }
+</style>
+</head>
+<body>
+
+<div class="gingham"></div>
+<div class="sky" id="sky"></div>
+<div class="sky" id="notesField"></div>
+
+<div class="page">
+  <div class="eyebrow aos">Every moment captured in love</div>
+  <h1 class="mem-title aos">Picture Birthday Girl</h1>
+  <p class="mem-caption aos">Celebrating the most beautiful birthday girl with memories I'll always treasure.</p>
+
+  <div class="gallery">
+    <figure class="item">
+    <div class="polaroid">
+        <div class="polaroid-photo">
+            <img src="photos/iman (25).jpg" alt="That day">
+        </div>
+    </div>
+</figure>
+<figure class="item">
+    <div class="polaroid">
+        <div class="polaroid-photo">
+            <img src="photos/iman (2).jpg" alt="That day">
+        </div>
+    </div>
+</figure>
+<figure class="item">
+    <div class="polaroid">
+        <div class="polaroid-photo">
+            <img src="photos/iman (3).jpg" alt="That day">
+        </div>
+    </div>
+</figure>
+<figure class="item">
+    <div class="polaroid">
+        <div class="polaroid-photo">
+            <img src="photos/iman (4).jpg" alt="That day">
+        </div>
+    </div>
+</figure>
+<figure class="item">
+    <div class="polaroid">
+        <div class="polaroid-photo">
+            <img src="photos/iman (6).jpg" alt="iman">
+        </div>
+    </div>
+</figure>
+<figure class="item">
+    <div class="polaroid">
+        <div class="polaroid-photo">
+            <img src="photos/iman (23).jpg" alt="That day">
+        </div>
+    </div>
+</figure>
+    <figure class="item big"><div class="polaroid"><div class="polaroid-photo"><img src="photos/iman (13).jpg" alt="That day"></div></div></figure>
+<figure class="item">
+    <div class="polaroid">
+        <div class="polaroid-photo">
+            <img src="photos/iman (7).jpg" alt="That day">
+        </div>
+    </div>
+</figure>
+<figure class="item">
+    <div class="polaroid">
+        <div class="polaroid-photo">
+            <img src="photos/iman (8).jpg" alt="That day">
+        </div>
+    </div>
+</figure>
+<figure class="item">
+    <div class="polaroid">
+        <div class="polaroid-photo">
+            <img src="photos/iman (9).jpg" alt="That day">
+        </div>
+    </div>
+</figure>
+<figure class="item">
+    <div class="polaroid">
+        <div class="polaroid-photo">
+            <img src="photos/iman (10).jpg" alt="That day">
+        </div>
+    </div>
+</figure>
+<figure class="item">
+    <div class="polaroid">
+        <div class="polaroid-photo">
+            <img src="photos/iman (11).jpg" alt="That day">
+        </div>
+    </div>
+</figure>
+<figure class="item">
+    <div class="polaroid">
+        <div class="polaroid-photo">
+            <img src="photos/iman (12).jpg" alt="That day">
+        </div>
+    </div>
+</figure>
+<figure class="item">
+    <div class="polaroid">
+        <div class="polaroid-photo">
+            <img src="photos/iman (24).jpg" alt="That day">
+        </div>
+    </div>
+</figure>
+<figure class="item">
+    <div class="polaroid">
+        <div class="polaroid-photo">
+            <img src="photos/iman (17).jpg" alt="That day">
+        </div>
+    </div>
+</figure>
+<figure class="item">
+    <div class="polaroid">
+        <div class="polaroid-photo">
+            <img src="photos/iman (15).jpg" alt="That day">
+        </div>
+    </div>
+</figure>
+  </div>
+
+  <a class="btn" href="video.html">Watch Video</a>
+</div>
+
+<script src="script.js"></script>
+<script>
+  buildSky('sky', 40, 6);
+  enableBackgroundMusic('photos/psily.mp3', 0.4);
+  animateText('.eyebrow, .mem-title, .mem-caption');
+  enablePageTransitions();
+  buildNotes('notesField', 14);
+</script>
+
+</body>
+</html>
+
+<!--
+  TO ADD YOUR OWN PHOTOS:
+  Replace each <div class="polaroid-photo">♡</div> with:
+  <img src="photos/yourphoto.jpg" style="width:100%;height:100%;object-fit:cover;">
+  Then put your image files inside a "photos" folder next to this html file.
+
+  The two ".item.big" cards are the larger featured tiles (matching the
+  bigger polaroids in your reference photo). Move the "big" class to
+  whichever photos you want to feature most.
+-->
